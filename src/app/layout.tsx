@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "../../public/assets/tokens/tokens.css";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 export const metadata: Metadata = {

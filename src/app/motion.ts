@@ -16,10 +16,6 @@ export function animateHero(hero: HTMLElement, stopVideo: () => void) {
       const button = hero.querySelector<HTMLButtonElement>(".controls button")!;
       const cup = hero.querySelector<HTMLElement>(".product")!;
       const video = hero.querySelector<HTMLElement>(".video")!;
-      const progress = gsap.quickSetter(
-        hero.querySelector(".progress"),
-        "scaleX",
-      );
       gsap.from("h1", { y: 40, opacity: 0, duration: 0.8, ease: "power3.out" });
       gsap.from(".product img", { y: 80, duration: 1, ease: "back.out(1.4)" });
 
@@ -33,7 +29,6 @@ export function animateHero(hero: HTMLElement, stopVideo: () => void) {
           end: "+=420%",
           invalidateOnRefresh: true,
           anticipatePin: 1,
-          onUpdate: (self) => progress(self.progress),
         },
         onUpdate() {
           if (

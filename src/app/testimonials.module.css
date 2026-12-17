@@ -1,0 +1,160 @@
+.section {
+  --size: clamp(38px, 3.8vw, 56px);
+  width: min(92%, 1100px);
+  margin: auto;
+  padding: 36px 0 64px;
+  text-align: center;
+}
+.title {
+  position: relative;
+  padding-block: 64px 56px;
+}
+.title h2 {
+  font: 700 var(--size)/1.1 var(--fore-font-body);
+  letter-spacing: -0.05em;
+  color: var(--fore-primary);
+}
+.title p {
+  display: inline-block;
+  border: 1px dashed #b5ca51;
+  color: #6b7629;
+  font-size: 16px;
+  margin-top: 24px;
+  padding: 10px 14px;
+  border-radius: 40px;
+}
+.title img {
+  position: absolute;
+  width: clamp(90px, 12%, 136px);
+  pointer-events: none;
+}
+.matcha {
+  left: 2%;
+  bottom: 6%;
+}
+.citrus {
+  right: 1%;
+  top: -8%;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  touch-action: pan-y pinch-zoom;
+}
+.cards figure {
+  display: flex;
+  flex-direction: column;
+}
+.cards blockquote {
+  position: relative;
+  flex: 1;
+  padding: 18px 20px 20px 34px;
+  background: #fafafa;
+  box-shadow: 0 4px 12px #14231c1a;
+  border-radius: 10px;
+  text-align: left;
+  font-size: clamp(13px, 1vw, 15px);
+  line-height: 1.6;
+}
+.cards blockquote::before {
+  content: "“";
+  position: absolute;
+  top: 14px;
+  left: 10px;
+  color: #95ab36;
+  font:
+    bold 38px/1 Georgia,
+    serif;
+}
+.cards blockquote::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  background: #fafafa;
+  transform: rotate(45deg);
+}
+.cards figcaption {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.cards figcaption img {
+  margin: 22px auto 16px;
+  width: 50px;
+  border-radius: 50%;
+}
+.dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+.dots button {
+  width: 30px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.dots button::before {
+  content: "";
+  border: 1px solid var(--fore-primary);
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+}
+.dots button[aria-pressed="true"]::before,
+.dots button:hover::before {
+  background: var(--fore-primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cards {
+    animation: change 0.35s ease-out;
+  }
+}
+@keyframes change {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+@media (max-width: 760px) {
+  .section {
+    width: calc(100% - 40px);
+    --size: clamp(30px, 8vw, 38px);
+  }
+  .title {
+    padding-block: 52px 38px;
+  }
+  .title img {
+    width: clamp(50px, 17vw, 86px);
+  }
+  .title p {
+    font-size: 13px;
+    margin-top: 16px;
+    padding: 7px 10px;
+  }
+  .matcha {
+    left: -3%;
+    bottom: 12%;
+  }
+  .citrus {
+    right: -3%;
+    top: 4%;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    margin: auto;
+  }
+  .cards figure {
+    grid-area: 1 / 1;
+  }
+  .cards figure:not(:first-child) {
+    visibility: hidden;
+  }
+  .cards blockquote {
+    font-size: 15px;
+  }
+}
