@@ -4,6 +4,25 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 export function animateHero(hero: HTMLElement, stopVideo: () => void) {
   gsap.registerPlugin(ScrollTrigger);
   const media = gsap.matchMedia();
+  // Animate separate layers so scrolling can start during the reveal.
+  media.add(
+    "(prefers-reduced-motion: no-preference)",
+    () => {
+      gsap
+        .timeline({ defaults: { ease: "power3.out", opacity: 0 } })
+        .from("header", { y: -12, duration: 1 }, 0.15)
+        .from("h1", { y: 32, duration: 1.45 }, 0.22)
+        .from(".product img", { y: 54, scale: 0.96, duration: 1.65 }, 0.4)
+        .from(".decorations", { duration: 1.15, ease: "sine.inOut" }, 0.65)
+        .from(
+          ".description span, .controls",
+          { y: 14, duration: 1.05, stagger: 0.12 },
+          0.85,
+        );
+    },
+    hero,
+  );
+
   media.add(
     {
       wide: "(min-width: 701px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)",
@@ -16,8 +35,6 @@ export function animateHero(hero: HTMLElement, stopVideo: () => void) {
       const button = hero.querySelector<HTMLButtonElement>(".controls button")!;
       const cup = hero.querySelector<HTMLElement>(".product")!;
       const video = hero.querySelector<HTMLElement>(".video")!;
-      gsap.from("h1", { y: 40, opacity: 0, duration: 0.8, ease: "power3.out" });
-      gsap.from(".product img", { y: 80, duration: 1, ease: "back.out(1.4)" });
 
       const tl = gsap.timeline({
         defaults: { duration: 1, ease: "power2.inOut" },

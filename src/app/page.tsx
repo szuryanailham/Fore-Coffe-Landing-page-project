@@ -150,15 +150,19 @@ export default function Home() {
                 preload
                 unoptimized
               />
-              {["bean", "bean", "bean", "ice", "ice", "spark"].map(
-                (kind, i) => (
-                  <i className={kind} key={i} aria-hidden="true" />
-                ),
-              )}
+              <div className="decorations" aria-hidden="true">
+                {["bean", "bean", "bean", "ice", "ice", "spark"].map(
+                  (kind, i) => (
+                    <i className={kind} key={i} />
+                  ),
+                )}
+              </div>
             </div>
             <p className="description">
-              Dibuat dari biji kopi Indonesia pilihan untuk pengalaman minum
-              kopi terbaik setiap hari.
+              <span className="block">
+                Dibuat dari biji kopi Indonesia pilihan untuk pengalaman minum
+                kopi terbaik setiap hari.
+              </span>
             </p>
           </div>
           <div className="chapter competition">
