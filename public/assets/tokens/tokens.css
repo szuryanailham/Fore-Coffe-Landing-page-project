@@ -1,0 +1,12 @@
+:root{
+  --fore-primary: #006142;
+  --fore-forest: #0B3A2A;
+  --fore-accent: #C9E265;
+  --fore-background: #F6F3EC;
+  --fore-surface: #FFFFFF;
+  --fore-aren: #F1E3D0;
+  --fore-ink: #14231C;
+  --fore-font-display: 'Bricolage Grotesque', sans-serif;
+  --fore-font-accent: 'Instrument Serif', serif;
+  --fore-font-body: 'Plus Jakarta Sans', sans-serif;
+}

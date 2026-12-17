@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "public/assets/js/gsap.min.js",
+    "public/assets/js/ScrollTrigger.min.js",
   ]),
 ]);
 
